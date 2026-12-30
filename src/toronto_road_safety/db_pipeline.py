@@ -1,8 +1,9 @@
 """Cross-platform PostgreSQL/PostGIS ETL & Benchmark Orchestrator.
 
-Replaces the original OS-locked Unix shell commands inside GGR381_Analysis.sql
-with a portable Python orchestrator that runs cleanly on Linux, macOS, Windows,
-Docker, and GitHub Actions CI.
+Coordinates shapefile ingestion via GDAL ogr2ogr, CSV bulk loading via psycopg
+COPY, sequential SQL stage execution, automated QA assertions, and live
+EXPLAIN (ANALYZE, BUFFERS) benchmarks across Linux, macOS, Windows, Docker,
+and GitHub Actions CI.
 """
 
 from __future__ import annotations

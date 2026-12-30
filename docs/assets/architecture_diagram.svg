@@ -126,7 +126,7 @@
 
   <!-- Bottom engineering callout bar -->
   <rect x="28" y="424" width="1107" height="72" rx="8" fill="#111827" stroke="#1e293b"/>
-  <text x="44" y="448" fill="#f8fafc" font-size="12.5" font-weight="600">Key Engineering Improvements Over Academic Baseline</text>
-  <text x="44" y="468" fill="#94a3b8" font-size="11.5">• Modular 7-stage SQL + Python ETL (eliminating OS-locked psql shell commands)  • Typed TIMESTAMP &amp; BOOLEAN flags + generated severity columns (eliminating raw.* leakage in Q2/Q5)</text>
-  <text x="44" y="485" fill="#94a3b8" font-size="11.5">• Pre-ETL GiST index ordering fix + 7 new B-tree FK/filter indexes  • Automated 13-check QA &amp; secret-scan suite  • 85.7% GeoJSON compression for sub-second Next.js rendering</text>
+  <text x="44" y="448" fill="#f8fafc" font-size="12.5" font-weight="600">Core Engineering Design &amp; Optimizations</text>
+  <text x="44" y="468" fill="#94a3b8" font-size="11.5">• Modular 7-stage SQL + Python ETL across 1.01M source records  • Typed TIMESTAMP &amp; BOOLEAN flags + generated severity columns (zero raw.* leakage in analytics)</text>
+  <text x="44" y="485" fill="#94a3b8" font-size="11.5">• Pre-ETL GiST spatial indexing + 7 B-tree/partial FK indexes  • 13-check automated QA &amp; secret-scan suite  • 85.7% GeoJSON compression for Next.js rendering</text>
 </svg>

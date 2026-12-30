@@ -1,6 +1,6 @@
-# Entity-Relationship Diagram & Schema Evolution
+# Entity-Relationship Diagram & Relational Modelling
 
-![Updated Core Schema ERD](assets/erd_diagram.svg)
+![Core Schema ERD](assets/erd_diagram.svg)
 
 ## Mermaid Core Schema ERD
 
@@ -94,16 +94,10 @@ erDiagram
     CENTRELINE ||--o{ TRAFFIC_VOLUME : "unique centreline_id"
 ```
 
-> **Spatial Query Relationship (not a declared FK)**: `core.neighbourhoods` and `core.centreline` (as well as `core.pedestrian_network`) have a many-to-many spatial intersection relationship (`ST_Intersects`). Segments crossing or running along shared boundaries are clipped via `ST_Intersection` rather than assigned an artificial single-neighbourhood foreign key.
+## Key Modelling Decisions
 
-## Schema Improvements vs. Original Academic ERD
-
-| Area | Original Academic Schema (`GGR381`) | Refactored Production Schema |
-| --- | --- | --- |
-| Table count & constraints | 7 tables, 7 PKs, 5 FKs | **8 tables, 8 PKs, 6 FKs** + `CHECK` constraints on dates, counts, percentages, and time intervals |
-| Road class filtering (`Q4`) | 14 hardcoded integer literals (`201100, 201101, ...`) inside query | Normalized `core.road_feature_classes` reference table with `is_vehicular_road` flag and FK from `core.centreline` |
-| Collision scope & flags | Pre-filtered to 4,416 rows; `'YES'`/`'NO'` strings; forced `Q2` back to `raw.*` | Stores all 6,020 deduplicated 2022–2025 pedestrian events with `BOOLEAN` flags and `STORED` generated columns (`is_fatal`, `is_injury_or_fatal`) |
-| Traffic volume timestamps & coords | `time_start` / `time_end` stored as `TEXT`; coords dropped (forced `Q5` to join `raw.*`) | Typed `TIMESTAMP WITHOUT TIME ZONE` + interval `CHECK` + `geometry(Point, 26917)` directly in `core.traffic_volume` |
-| Geometry subtypes | Generic `geometry(Geometry, 26917)` on 3 tables | Strict typed `MultiPolygon`, `MultiLineString`, and `Point` in `EPSG:26917` with `ST_IsValid`/`ST_MakeValid` guard |
-| Column naming | Shapefile-truncated `linear_4`, `linear_5` | Descriptive `linear_name_full`, `linear_name_full_legal` matching Toronto Open Data dictionary |
-| Indexing | 5 GiST indexes created post-ETL; 0 B-tree FK indexes | Pre-ETL `neighbourhoods` GiST + 6 GiST indexes + 7 B-tree/partial indexes on FKs & filters |
+- **8 normalized tables, 8 primary keys, 6 declared foreign keys**: Enforces referential integrity across administrative boundaries, demographic profiles, road taxonomy, centreline segments, collision events, traffic signals, pedestrian features, and traffic-volume intervals.
+- **Nullable child foreign keys preserve data-quality transparency**: Collisions lacking a valid neighbourhood (`242` `NSA` events), signals lying outside polygon interiors (`7` records), and unlinked pedestrian segments remain explicitly queryable rather than silently dropped.
+- **Many-to-many spatial overlay kept as a query relationship**: `core.neighbourhoods` and `core.centreline` (as well as `core.pedestrian_network`) interact via `ST_Intersects` and `ST_Intersection` rather than an artificial single-neighbourhood foreign key, preventing line-length misattribution across boundaries.
+- **Normalized road taxonomy (`core.road_feature_classes`)**: Separates the 26 City of Toronto Centreline feature classes into a typed lookup table with `is_vehicular_road`, ensuring `Q4` road-length normalization excludes trails, railways, waterways, and pending features through a relational join.
+- **Strict domain constraints & typed temporal columns**: Uses `BOOLEAN` flags, `STORED` generated severity indicators (`is_fatal`, `is_injury_or_fatal`), non-negative count checks, `TIMESTAMP WITHOUT TIME ZONE` intervals with `CHECK (time_end >= time_start)`, and strict `EPSG:26917` geometry subtypes (`MultiPolygon`, `MultiLineString`, `Point`).

@@ -1,9 +1,9 @@
 -- =============================================================================
 -- Stage 03.04: Spatial (GiST) & Relational (B-tree) Indexes + Planner Statistics
 -- =============================================================================
--- Combines the 5 core GiST spatial indexes with B-tree indexes on foreign keys,
--- temporal filter keys, and road feature codes (which were missing in the
--- original academic schema), plus partial indexes on the injury-or-fatal subset.
+-- Combines 6 GiST spatial indexes with 7 targeted B-tree and partial indexes
+-- on foreign keys, temporal filter keys, road feature codes, and the
+-- injury-or-fatal collision subset.
 -- =============================================================================
 
 -- Spatial GiST indexes (EPSG:26917)

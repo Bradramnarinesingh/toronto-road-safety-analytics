@@ -1,12 +1,12 @@
-# Next.js Portfolio Integration Guide (`Bradramnarinesingh/Portfolio-Website`)
+# Next.js Portfolio Integration Guide
 
-This guide is tailored directly to the existing Next.js 16 application inside [`Bradramnarinesingh/Portfolio-Website`](https://github.com/Bradramnarinesingh/Portfolio-Website) (`brad-portfolio/` — Next.js 16.1.7, React 19.2.4, TypeScript 5, Tailwind CSS 4, Framer Motion 12).
+This guide documents how to consume the validated JSON and GeoJSON exports from `data/processed/` inside [`Bradramnarinesingh/Portfolio-Website`](https://github.com/Bradramnarinesingh/Portfolio-Website) (`brad-portfolio/` — Next.js 16.1.7, React 19.2.4, TypeScript 5, Tailwind CSS 4, Framer Motion 12).
 
 ---
 
-## 1. Static Data Placement (Zero Backend Required)
+## 1. Static Data Assets
 
-Copy the validated JSON and GeoJSON exports from `data/processed/` into your portfolio's `public/` directory so Vercel serves them statically with edge caching:
+Copy the processed exports into `brad-portfolio/public/data/toronto-road-safety/` so Vercel serves them statically with edge caching and zero runtime database cost:
 
 ```text
 brad-portfolio/
@@ -21,33 +21,29 @@ brad-portfolio/
             └── toronto_neighbourhoods.geojson # ~206 KB — Simplified 158-polygon WGS84 map
 ```
 
-Total static payload for the entire interactive case study is **~327 KB uncompressed** (~65–85 KB Brotli/gzipped on Vercel) — zero runtime database cost and instant page loads.
+Total uncompressed static payload is **~327 KB** (~65–85 KB compressed over HTTP/2).
 
 ---
 
-## 2. Add Project Card to `brad-portfolio/lib/data.ts`
-
-Insert the following entry into `projects: Project[]` in `brad-portfolio/lib/data.ts`:
+## 2. Project Card Entry (`brad-portfolio/lib/data.ts`)
 
 ```ts
 {
-  id: "01", // Renumber existing items 02..04, or use "04" if appending
+  id: "01",
   title: "Toronto Road Safety Analytics",
   description:
-    "Engineered a reproducible PostgreSQL/PostGIS spatial ETL pipeline analyzing 4,416 pedestrian injury and fatal collisions across 158 Toronto neighbourhoods (2022–2025), with Docker, automated QA validation, and 206 KB web GeoJSON exports.",
+    "Spatial data platform and PostgreSQL/PostGIS pipeline analyzing 6,020 pedestrian-involved collisions across 158 Toronto neighbourhoods (2022–2025), with automated QA, Docker reproducibility, and 206 KB web GeoJSON exports.",
   tech: ["PostgreSQL", "PostGIS", "Python", "Docker", "GeoJSON"],
-  link: "/projects/toronto-road-safety", // Or GitHub URL until the interactive route is live
+  link: "/projects/toronto-road-safety",
   accent: "rgba(56, 189, 248, 0.18)",
 },
 ```
 
-*(Note: In `brad-portfolio/components/sections/Work.tsx`, internal links starting with `/` should use Next.js `<Link href={project.link}>` instead of `<a target="_blank">`, while keeping external `https://` links opening in a new tab.)*
+*(In `brad-portfolio/components/sections/Work.tsx`, route internal `/` links through Next.js `<Link>` while keeping external `https://` URLs on `<a target="_blank" rel="noopener noreferrer">`.)*
 
 ---
 
 ## 3. TypeScript Interfaces (`brad-portfolio/lib/types/roadSafety.ts`)
-
-These types match `data/processed/json/*.json` and `data/processed/geojson/toronto_neighbourhoods.geojson` verbatim:
 
 ```ts
 export type MetricKey =
@@ -153,39 +149,36 @@ export interface NeighbourhoodFeatureCollection {
 
 ---
 
-## 4. Recommended Interactive Case Study Architecture (`/projects/toronto-road-safety`)
+## 4. Interactive Case Study Modules (`/projects/toronto-road-safety`)
 
-Build a dedicated App Router page at `brad-portfolio/app/projects/toronto-road-safety/page.tsx` that loads the static JSON/GeoJSON on the server (or lazily on the client) and renders four employer-impressive interactive modules:
+### 1. Interactive Toronto Neighbourhood Choropleth Map
+- **Rendering**: Lightweight SVG via `d3-geo` (`geoMercator().fitSize(...)` — no API keys, aligns seamlessly with the portfolio's dark styling) or `maplibre-gl` with a dark vector basemap.
+- **Metric Switcher** (`MetricKey`):
+  1. Raw Injury Collisions (`0, 1–10, 11–25, 26–45, 46–65, 66+`)
+  2. Per Vehicular Road km (`<0.5, 0.5–0.9, 0.9–1.5, 1.5–2.5, 2.5+`)
+  3. Per Pedestrian-Network km
+  4. Per 1,000 Residents
+  5. Fatal Collision Events (`0, 1, 2, 3`)
+- **Inspector Drawer**: Clicking any polygon displays its 2022–2025 sparkline (`injury_by_year`), all four rankings side by side, interior traffic signals, road and pedestrian kilometres, and 2021 Census demographics.
 
-### Module 1: Interactive Toronto Neighbourhood Choropleth Map
-- **Rendering approach**: Either **zero-dependency SVG projection** (using `d3-geo`'s `geoMercator().fitSize(...)` — tiny ~12 KB bundle, matches your portfolio's dark aesthetic seamlessly with CSS transitions and zero Mapbox API key!) OR `maplibre-gl` / `react-map-gl` with a free Carto Dark Matter basemap.
-- **Metric Switcher Controls** (`MetricKey`):
-  1. **Raw Injury Collisions** (`injury_events`, breaks: `0, 1–10, 11–25, 26–45, 46–65, 66+`)
-  2. **Per Vehicular Road km** (`injury_events_per_road_km`, breaks: `<0.5, 0.5–0.9, 0.9–1.5, 1.5–2.5, 2.5+`)
-  3. **Per Pedestrian-Network km** (`injury_events_per_ped_network_km`)
-  4. **Per 1,000 Residents** (`injury_events_per_1000_residents`)
-  5. **Fatal Collision Events** (`fatal_events`, discrete: `0, 1, 2, 3`)
-- **Interaction**: Hover tooltip showing neighbourhood name, active metric value, and rank (`#X / 158`); clicking any polygon opens a detail card with the 4-year sparkline (`injury_by_year`), all 4 rankings side by side, interior traffic signals, road km, pedestrian km, and 2021 Census demographics.
+### 2. Collision Trends & Seasonality
+- Powered by `trends.json`:
+  - **Annual Trend (2022–2025)**: Injury counts (`922 → 1,124 → 1,173 → 1,104`) paired with fatal share of all 6,020 reported events (`1.65% → 1.91% → 1.41% → 1.32%`).
+  - **Monthly Seasonality**: Highlights the Q4 surge (**Oct: 471, Nov: 486, Dec: 550** — 34.1% of annual events) versus summer lows (**May: 291, Jun: 300, Jul: 299**).
+  - **Day-of-Week & Hourly Tabs**: Shows mid-week commuter peaks (`Tue–Thu: 742–749`) versus weekend lows (`Sun: 409`).
 
-### Module 2: Collision Trends & Seasonality Explorer
-- Powered by `trends.json` (render with `recharts` or lightweight custom SVG bars styled with your `--accent` tokens):
-  - **Annual Trend (2022–2025)**: Bar/line combo showing injury events (`922 → 1,124 → 1,173 → 1,104`) alongside fatal share of all 6,020 reported pedestrian collisions (`1.65% → 1.91% → 1.41% → 1.32%`).
-  - **Monthly Seasonality**: Highlights the sharp Q4 surge (**Oct: 471, Nov: 486, Dec: 550** — 34.1% of annual events during shorter autumn/winter daylight hours) vs. summer lows (**May: 291, Jun: 300, Jul: 299**).
-  - **Day-of-Week & Hourly Profile**: Toggleable tabs showing weekday commuter peaks (`Tue–Thu: 742–749`) vs. weekend lows (`Sun: 409`).
-
-### Module 3: Neighbourhood Comparator & Normalization Rank-Shift Explorer
+### 3. Neighbourhood Comparator & Rank-Shift Explorer
 - Powered by `neighbourhoods.json` and `comparison.json`:
-  - **Two-Neighbourhood Picker**: Select any two of the 158 neighbourhoods (default: **Wexford/Maryvale (#1 raw)** vs. **Yonge-Bay Corridor (#1 normalized)**) to compare raw counts, road km, pedestrian-network km, signals, population, income, and rank shifts side by side.
-  - **Rank-Shift Slope Chart**: Visualize `comparison.notable_rank_shifts` showing how normalizing by road km flips suburban vs. downtown rankings (e.g., West Humber-Clairville `#2 → #131`, North Toronto `#128 → #2`, Yonge-Bay Corridor `#6 → #1`).
-  - **Top 10 vs. Other 148 Summary Cards**: Displays the Q5 demographic comparison (`mean population 25,265 vs 16,950`, `age 65+: 15.46% vs 16.81%`, `2020 median household income: $80,000 vs $89,575`) alongside explicit traffic-volume sample coverage disclaimers.
+  - Side-by-side picker comparing any two neighbourhoods (default: **Wexford/Maryvale (#1 raw)** vs. **Yonge-Bay Corridor (#1 normalized)**).
+  - Rank-shift slope visualization illustrating how road-length normalization shifts suburban versus downtown corridors (e.g., West Humber-Clairville `#2 → #131`, North Toronto `#128 → #2`).
+  - Top 10 vs. Other 148 demographic summary cards (`mean population 25,265 vs 16,950`, `age 65+: 15.46% vs 16.81%`, `2020 median household income: CAD 80,000 vs CAD 89,575`).
 
-### Module 4: Data Quality & Methodology Transparency Drawer
-- Powered by `quality_audit.json` and `overview.caveats`:
-  - Explicitly surfaces the `S1` spatial audit (`3,505` covered, `669` privacy-offset outside polygon, `242` `NSA` unassigned), the `S4` 25 m PX linkage audit (`3,565 / 3,617` within 25 m), and why intersection-vs-midblock attribution is responsibly left unresolved. Surfacing data governance caveats directly in the UI is a strong signal to senior data & engineering reviewers.
+### 4. Data Quality & Methodology Panel
+- Powered by `quality_audit.json` and `overview.caveats`: surfaces `S1` coordinate coverage (`3,505` covered, `669` privacy-offset outside polygon, `242` `NSA`), `S4` 25 m PX linkage accuracy (`3,565 / 3,617`), and the explicit scope note on intersection-versus-midblock classification.
 
 ---
 
-## 5. Minimal Loader Example (`brad-portfolio/lib/roadSafety.ts`)
+## 5. Server Loader Example (`brad-portfolio/lib/roadSafety.ts`)
 
 ```ts
 import fs from "node:fs/promises";

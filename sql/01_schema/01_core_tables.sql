@@ -4,19 +4,18 @@
 -- Projection standard: NAD83 / UTM zone 17N (EPSG:26917) for metric distance
 -- and length calculations across all five spatial layers.
 --
--- Key schema improvements over the original academic build:
---   1. Dedicated core.road_feature_classes lookup table replacing undocumented
---      integer codes in Q4.
+-- Key schema design principles:
+--   1. Dedicated core.road_feature_classes lookup table modelling City of
+--      Toronto Centreline road taxonomy for Q4 normalization.
 --   2. Explicit PostGIS geometry subtypes (MultiPolygon, MultiLineString, Point)
---      instead of generic Geometry(Geometry, 26917).
+--      in EPSG:26917 across all five spatial tables.
 --   3. Typed BOOLEAN severity/involvement flags, INTEGER fatality counts with
 --      CHECK constraints, and STORED generated columns (is_fatal,
---      is_injury_or_fatal) enabling Q2 to query core without leaking into raw.
---   4. Typed TIMESTAMP WITHOUT TIME ZONE columns and Point geometry on
---      core.traffic_volume, eliminating lexicographical text date comparisons
---      and raw-table joins in Q5.
---   5. Human-readable centreline column names (linear_name_full,
---      linear_name_full_legal) replacing truncated shapefile names.
+--      is_injury_or_fatal) so all analytical queries read exclusively from core.
+--   4. Typed TIMESTAMP WITHOUT TIME ZONE intervals and Point geometry on
+--      core.traffic_volume for chronological filtering and spatial assignment.
+--   5. Descriptive centreline column names (linear_name_full,
+--      linear_name_full_legal) aligned with the Toronto Open Data dictionary.
 -- =============================================================================
 
 SET search_path TO core, public;

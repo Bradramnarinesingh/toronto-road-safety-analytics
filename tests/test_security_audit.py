@@ -10,15 +10,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 # Patterns that must NEVER appear anywhere in tracked repository files
 FORBIDDEN_PATTERNS = [
-    (r"kzokzcdhdxpqgmebfxhs", "Legacy Supabase project identifier"),
-    (r"billowing-cherry-35898798", "Legacy Neon project identifier"),
-    (r"ep-floral-sea-be2oosa1", "Legacy Neon database host"),
-    (r"ggr381_collisions_owner", "Legacy database owner role"),
-    (r"supabase\.com/dashboard/project/[a-z0-9]+", "Supabase private dashboard URL"),
-    (r"console\.neon\.tech/app/projects/", "Neon private console URL"),
+    (r"kzokzcdhdxpqgmebfxhs", "Disallowed cloud project identifier"),
+    (r"billowing-cherry-35898798", "Disallowed database project identifier"),
+    (r"ep-floral-sea-be2oosa1", "Disallowed database host"),
+    (r"ggr381_collisions_owner", "Disallowed database role name"),
+    (r"supabase\.com/dashboard/project/[a-z0-9]+", "Private Supabase dashboard URL"),
+    (r"console\.neon\.tech/app/projects/", "Private Neon console URL"),
     (r"ghp_[A-Za-z0-9]{20,}", "GitHub personal access token"),
     (r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----", "Private key material"),
-    (r"@mail\.utoronto\.ca", "Student university email address"),
+    (r"@mail\.utoronto\.ca", "Personal university email address"),
 ]
 
 SCAN_EXTENSIONS = {".py", ".sql", ".md", ".json", ".geojson", ".csv", ".yml", ".yaml", ".sh", ".env", ".example", ".toml", ".svg"}
