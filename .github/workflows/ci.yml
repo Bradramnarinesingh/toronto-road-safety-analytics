@@ -1,0 +1,66 @@
+name: CI — Validation, Security Audit & PostGIS Integration
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  unit-and-data-validation:
+    name: Export Validation, SQL Audit & Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run processed-export validation CLI
+        env:
+          PYTHONPATH: src
+        run: python -m toronto_road_safety validate
+
+      - name: Run unit, GeoJSON, SQL, and security test suite
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+  postgis-integration:
+    name: Live PostgreSQL 16 + PostGIS 3.4 Schema & Query Tests
+    runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: toronto_road_safety_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d toronto_road_safety_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -e .
+
+      - name: Run live PostGIS integration tests
+        env:
+          DATABASE_URL: postgresql://postgres:ci_test_password@localhost:5432/toronto_road_safety_test
+          PYTHONPATH: src
+        run: python -m unittest tests/test_postgis_integration.py -v

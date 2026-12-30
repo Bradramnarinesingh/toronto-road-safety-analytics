@@ -1,0 +1,58 @@
+{
+  "severity_overlap": [
+    {
+      "is_injury": false,
+      "is_fatal": true,
+      "events": 93
+    },
+    {
+      "is_injury": true,
+      "is_fatal": false,
+      "events": 4322
+    },
+    {
+      "is_injury": true,
+      "is_fatal": true,
+      "events": 1
+    }
+  ],
+  "spatial_point_coverage_s1": [
+    {
+      "status": "No linked neighbourhood",
+      "events": 242
+    },
+    {
+      "status": "Published point covered",
+      "events": 3505
+    },
+    {
+      "status": "Published point outside linked polygon",
+      "events": 669
+    }
+  ],
+  "px_signal_proximity_25m_s4": {
+    "linked_features": 3617,
+    "missing_geometry": 0,
+    "within_25_m": 3565,
+    "beyond_25_m": 52
+  },
+  "traffic_volume_coverage_j2": {
+    "sampled_roads": 27,
+    "total_observations": 17568,
+    "earliest_observation": "2021-04-27 00:00:00",
+    "latest_observation": "2022-08-18 23:45:00",
+    "note": "Sampled 15-minute midblock volume observations end August 18, 2022 and cannot supply a citywide 2022–2025 exposure denominator."
+  },
+  "source_record_counts": {
+    "neighbourhoods": 158,
+    "neighbourhood_profiles": 158,
+    "centreline_segments": 64382,
+    "traffic_signals": 2563,
+    "traffic_signals_interior": 2556,
+    "pedestrian_network_features": 87105,
+    "pedestrian_features_linked_to_signals": 3617,
+    "traffic_volume_observations": 17568,
+    "pedestrian_collisions_2022_2025_all": 6020,
+    "pedestrian_collisions_2022_2025_injury_or_fatal": 4416
+  }
+}

@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <rect width="1200" height="720" fill="#0b1120" rx="12"/>
+  <text x="32" y="40" fill="#f8fafc" font-size="21" font-weight="700">Toronto Road Safety Analytics — Updated Core Schema ERD</text>
+  <text x="32" y="63" fill="#94a3b8" font-size="13">8 tables • 8 primary keys • 6 declared foreign keys • 6 GiST spatial indexes (EPSG:26917) • 7 B-tree indexes</text>
+
+  <!-- Legend -->
+  <g transform="translate(760, 26)" font-size="11.5" fill="#cbd5e1">
+    <line x1="0" y1="10" x2="32" y2="10" stroke="#60a5fa" stroke-width="2"/>
+    <text x="40" y="14">Declared FK</text>
+    <line x1="130" y1="10" x2="162" y2="10" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="170" y="14">Spatial Query Join (ST_Intersects)</text>
+    <text x="0" y="34" fill="#94a3b8" font-size="11">PK = Primary Key   FK? = Nullable Foreign Key   GEN = Stored Generated Column</text>
+  </g>
+
+  <!-- Relationship lines (behind boxes) -->
+  <!-- traffic_collisions -> neighbourhoods -->
+  <path d="M 284 195 L 332 195" stroke="#60a5fa" stroke-width="2" fill="none"/>
+  <text x="290" y="187" fill="#93c5fd" font-size="10.5">0..N</text>
+  <text x="310" y="211" fill="#93c5fd" font-size="10.5">0..1</text>
+
+  <!-- neighbourhoods <-> neighbourhood_profiles -->
+  <path d="M 592 175 L 640 175" stroke="#60a5fa" stroke-width="2" fill="none"/>
+  <text x="598" y="167" fill="#93c5fd" font-size="10.5">1</text>
+  <text x="615" y="191" fill="#93c5fd" font-size="10.5">0..1</text>
+
+  <!-- neighbourhoods --(ST_Intersects)-- centreline -->
+  <path d="M 462 110 L 462 84 L 1045 84 L 1045 110" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6,4" fill="none"/>
+  <text x="665" y="79" fill="#fbbf24" font-size="10.5">ST_Intersects(n.geom, r.geom) — many-to-many boundary clip</text>
+
+  <!-- traffic_signals -> neighbourhoods -->
+  <path d="M 462 246 L 462 355" stroke="#60a5fa" stroke-width="2" fill="none"/>
+  <text x="469" y="264" fill="#93c5fd" font-size="10.5">0..1</text>
+  <text x="469" y="347" fill="#93c5fd" font-size="10.5">0..N</text>
+
+  <!-- pedestrian_network -> traffic_signals -->
+  <path d="M 592 480 L 640 480" stroke="#60a5fa" stroke-width="2" fill="none"/>
+  <text x="598" y="472" fill="#93c5fd" font-size="10.5">0..1</text>
+  <text x="614" y="496" fill="#93c5fd" font-size="10.5">0..N</text>
+
+  <!-- centreline -> road_feature_classes -->
+  <path d="M 915 170 L 892 170 L 892 315 L 770 315 L 770 300" stroke="#60a5fa" stroke-width="2" fill="none"/>
+
+  <!-- traffic_volume -> centreline -->
+  <path d="M 1045 338 L 1045 390" stroke="#60a5fa" stroke-width="2" fill="none"/>
+  <text x="1052" y="356" fill="#93c5fd" font-size="10.5">0..1</text>
+  <text x="1052" y="383" fill="#93c5fd" font-size="10.5">0..N</text>
+
+  <!-- TABLE 1: core.traffic_collisions -->
+  <g transform="translate(28, 110)">
+    <rect width="256" height="330" rx="8" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+    <rect width="256" height="32" rx="8" fill="#1e3a5f"/>
+    <text x="12" y="21" fill="#f8fafc" font-size="12.5" font-weight="700">core.traffic_collisions</text>
+    <text x="12" y="49" fill="#94a3b8" font-size="10.5">6,020 ped. events (4,416 injury/fatal)</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="72"><tspan fill="#38bdf8" font-weight="700">PK</tspan>  event_id          varchar(17)</text>
+      <text x="12" y="90">    collision_date    date</text>
+      <text x="12" y="108">    collision_year    smallint</text>
+      <text x="12" y="126">    collision_month   smallint</text>
+      <text x="12" y="144">    day_of_week       varchar(10)</text>
+      <text x="12" y="162">    collision_hour    smallint</text>
+      <text x="12" y="180">    is_pedestrian     boolean</text>
+      <text x="12" y="198">    is_injury         boolean</text>
+      <text x="12" y="216">    fatalities        integer</text>
+      <text x="12" y="234"><tspan fill="#a78bfa" font-weight="700">GEN</tspan> is_fatal          boolean</text>
+      <text x="12" y="252"><tspan fill="#a78bfa" font-weight="700">GEN</tspan> is_injury_or_fatal boolean</text>
+      <text x="12" y="270"><tspan fill="#34d399" font-weight="700">FK?</tspan> neighbourhood_id  varchar(3)</text>
+      <text x="12" y="288">    source_hood_id    varchar(10)</text>
+      <text x="12" y="306">    lon / lat         numeric(18,11)</text>
+      <text x="12" y="322"><tspan fill="#fbbf24" font-weight="700">GIST</tspan> geom             Point(26917)</text>
+    </g>
+  </g>
+
+  <!-- TABLE 2: core.neighbourhoods -->
+  <g transform="translate(332, 110)">
+    <rect width="260" height="136" rx="8" fill="#111827" stroke="#2563eb" stroke-width="1.6"/>
+    <rect width="260" height="32" rx="8" fill="#1d4ed8"/>
+    <text x="12" y="21" fill="#ffffff" font-size="12.5" font-weight="700">core.neighbourhoods</text>
+    <text x="12" y="49" fill="#94a3b8" font-size="10.5">158 City of Toronto reporting polygons</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="72"><tspan fill="#38bdf8" font-weight="700">PK</tspan>   neighbourhood_id   varchar(3)</text>
+      <text x="12" y="90">     neighbourhood_name varchar(100)</text>
+      <text x="12" y="108">     area_sq_km         numeric(10,4)</text>
+      <text x="12" y="126"><tspan fill="#fbbf24" font-weight="700">GIST</tspan> geom               MultiPolygon</text>
+    </g>
+  </g>
+
+  <!-- TABLE 3: core.neighbourhood_profiles -->
+  <g transform="translate(640, 110)">
+    <rect width="244" height="156" rx="8" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+    <rect width="244" height="32" rx="8" fill="#1e3a5f"/>
+    <text x="12" y="21" fill="#f8fafc" font-size="12.5" font-weight="700">core.neighbourhood_profiles</text>
+    <text x="12" y="49" fill="#94a3b8" font-size="10.5">158 profiles (2021 Census, 2020 income)</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="72"><tspan fill="#38bdf8" font-weight="700">PK/FK</tspan> neighbourhood_id varchar(3)</text>
+      <text x="12" y="90">      population       integer</text>
+      <text x="12" y="108">      pct_age_0_14     numeric(6,3)</text>
+      <text x="12" y="126">      pct_age_65_plus  numeric(6,3)</text>
+      <text x="12" y="144">      median_hh_income numeric(12,2)</text>
+    </g>
+  </g>
+
+  <!-- TABLE 4: core.road_feature_classes (NEW!) -->
+  <g transform="translate(640, 278)">
+    <rect width="244" height="106" rx="8" fill="#111827" stroke="#0d9488" stroke-width="1.5"/>
+    <rect width="244" height="28" rx="8" fill="#0f766e"/>
+    <text x="12" y="19" fill="#f0fdfa" font-size="12" font-weight="700">core.road_feature_classes (NEW)</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="49"><tspan fill="#38bdf8" font-weight="700">PK</tspan>  feature_code        integer</text>
+      <text x="12" y="68">    feature_description varchar(80)</text>
+      <text x="12" y="87">    is_vehicular_road   boolean</text>
+    </g>
+  </g>
+
+  <!-- TABLE 5: core.centreline -->
+  <g transform="translate(915, 110)">
+    <rect width="258" height="228" rx="8" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+    <rect width="258" height="32" rx="8" fill="#1e3a5f"/>
+    <text x="12" y="21" fill="#f8fafc" font-size="12.5" font-weight="700">core.centreline</text>
+    <text x="12" y="49" fill="#94a3b8" font-size="10.5">64,382 road &amp; linear network segments</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="72"><tspan fill="#38bdf8" font-weight="700">PK</tspan>   road_id              integer</text>
+      <text x="12" y="90">     centreline_id        bigint</text>
+      <text x="12" y="108">     linear_name_full     varchar(80)</text>
+      <text x="12" y="126">     linear_name_legal    varchar(80)</text>
+      <text x="12" y="144"><tspan fill="#34d399" font-weight="700">FK</tspan>   feature_code         integer</text>
+      <text x="12" y="162">     feature_description  varchar(80)</text>
+      <text x="12" y="180">     from_intersection_id bigint</text>
+      <text x="12" y="198">     to_intersection_id   bigint</text>
+      <text x="12" y="216"><tspan fill="#fbbf24" font-weight="700">GIST</tspan> geom                 MultiLineStr</text>
+    </g>
+  </g>
+
+  <!-- TABLE 6: core.traffic_signals -->
+  <g transform="translate(332, 355)">
+    <rect width="260" height="218" rx="8" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+    <rect width="260" height="32" rx="8" fill="#1e3a5f"/>
+    <text x="12" y="21" fill="#f8fafc" font-size="12.5" font-weight="700">core.traffic_signals</text>
+    <text x="12" y="49" fill="#94a3b8" font-size="10.5">2,563 signals (2,556 interior-linked)</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="72"><tspan fill="#38bdf8" font-weight="700">PK</tspan>   signal_record_id  integer</text>
+      <text x="12" y="90">     signal_id (PX)    varchar(80)</text>
+      <text x="12" y="108">     main_street       varchar(80)</text>
+      <text x="12" y="126">     side_street_1/2   varchar(80)</text>
+      <text x="12" y="144">     midblock_route    varchar(80)</text>
+      <text x="12" y="162">     node_id           bigint</text>
+      <text x="12" y="180"><tspan fill="#34d399" font-weight="700">FK?</tspan>  neighbourhood_id  varchar(3)</text>
+      <text x="12" y="198"><tspan fill="#fbbf24" font-weight="700">GIST</tspan> geom              Point(26917)</text>
+    </g>
+  </g>
+
+  <!-- TABLE 7: core.pedestrian_network -->
+  <g transform="translate(640, 405)">
+    <rect width="244" height="205" rx="8" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+    <rect width="244" height="32" rx="8" fill="#1e3a5f"/>
+    <text x="12" y="21" fill="#f8fafc" font-size="12.5" font-weight="700">core.pedestrian_network</text>
+    <text x="12" y="49" fill="#94a3b8" font-size="10.5">87,105 features (3,617 PX-linked)</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="72"><tspan fill="#38bdf8" font-weight="700">PK</tspan>   ped_feature_id   bigint</text>
+      <text x="12" y="90">     source_object_id text</text>
+      <text x="12" y="108">     road_type        text</text>
+      <text x="12" y="126">     sidewalk_desc    text</text>
+      <text x="12" y="144">     crosswalk / type text</text>
+      <text x="12" y="162">     signal_id / type text</text>
+      <text x="12" y="180"><tspan fill="#34d399" font-weight="700">FK?</tspan>  signal_record_id integer</text>
+      <text x="12" y="196"><tspan fill="#fbbf24" font-weight="700">GIST</tspan> geom             MultiLineStr</text>
+    </g>
+  </g>
+
+  <!-- TABLE 8: core.traffic_volume -->
+  <g transform="translate(915, 390)">
+    <rect width="258" height="220" rx="8" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+    <rect width="258" height="32" rx="8" fill="#1e3a5f"/>
+    <text x="12" y="21" fill="#f8fafc" font-size="12.5" font-weight="700">core.traffic_volume</text>
+    <text x="12" y="49" fill="#94a3b8" font-size="10.5">17,568 15-min rows (Apr 2021–Aug 2022)</text>
+    <g font-size="11" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="12" y="72"><tspan fill="#38bdf8" font-weight="700">PK</tspan>   observation_id  bigint</text>
+      <text x="12" y="90">     count_id        text</text>
+      <text x="12" y="108">     location_name   text</text>
+      <text x="12" y="126"><tspan fill="#34d399" font-weight="700">FK?</tspan>  road_id         integer</text>
+      <text x="12" y="144">     time_start      timestamp</text>
+      <text x="12" y="162">     time_end        timestamp</text>
+      <text x="12" y="180">     volume_15min    integer</text>
+      <text x="12" y="198"><tspan fill="#fbbf24" font-weight="700">GIST</tspan> geom            Point(26917)</text>
+    </g>
+  </g>
+
+  <!-- Bottom Methodological Caveat Box -->
+  <rect x="28" y="632" width="1145" height="64" rx="8" fill="#1c1917" stroke="#b45309" stroke-width="1.2"/>
+  <text x="44" y="655" fill="#fbbf24" font-size="12" font-weight="700">DATA GOVERNANCE &amp; SCOPE NOTE</text>
+  <text x="44" y="674" fill="#d6d3d1" font-size="11.2">TPS public collision coordinates are offset to nearby intersections and lack an event-level intersection/midblock class. Neighbourhood counts join via published HOOD_158;</text>
+  <text x="44" y="689" fill="#d6d3d1" font-size="11.2">traffic_signals.midblock_route describes signal placement only. All 6,020 pedestrian-involved events (2022–2025) live in core; analytics views expose the 4,416 injury/fatal subset.</text>
+</svg>

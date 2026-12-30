@@ -1,0 +1,4 @@
+is_injury,is_fatal,events
+False,True,93
+True,False,4322
+True,True,1

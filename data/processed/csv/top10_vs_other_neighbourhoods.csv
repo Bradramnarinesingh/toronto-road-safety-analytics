@@ -1,0 +1,3 @@
+report_group,neighbourhoods,injury_events,mean_population,mean_pct_age_65_plus,mean_of_neighbourhood_median_income_2020,neighbourhoods_with_sampled_traffic,sampled_sessions,sampled_volume_records,median_session_mean_vehicles_per_15min_direction
+Top 10,10,679,25265,15.46,80000,1,7,864,184.9
+Other neighbourhoods,148,3407,16950,16.81,89575,5,25,7488,12.4

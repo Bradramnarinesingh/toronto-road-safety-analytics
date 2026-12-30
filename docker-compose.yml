@@ -1,0 +1,43 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: toronto-road-safety-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-toronto_road_safety}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres_local_dev}
+    ports:
+      - "${PGPORT:-5432}:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+      - ./sql/01_schema/00_extensions_and_schemas.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-postgres} -d ${PGDATABASE:-toronto_road_safety}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["etl"]
+    depends_on:
+      postgis:
+        condition: service_healthy
+    environment:
+      PGHOST: postgis
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-toronto_road_safety}
+      PGUSER: ${PGUSER:-postgres}
+      PGPASSWORD: ${PGPASSWORD:-postgres_local_dev}
+      RAW_DATA_DIR: /app/data/raw
+      PROCESSED_DIR: /app/data/processed
+    volumes:
+      - ./data:/app/data
+      - ./sql:/app/sql:ro
+    command: ["python", "-m", "toronto_road_safety", "run-db"]
+
+volumes:
+  postgis_data:

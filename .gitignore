@@ -1,0 +1,31 @@
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Raw datasets (>180 MB; downloaded separately per data/manifest.json)
+data/raw/*
+!data/raw/.gitkeep
+*.zip
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.prj
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

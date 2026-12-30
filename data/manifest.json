@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "study_period": "2022-01-01 to 2025-12-31",
+  "analysis_crs": "EPSG:26917",
+  "access_date_recorded": "2026-11-19",
+  "licence": "Open Government Licence – Toronto / Statistics Canada Open Licence",
+  "datasets": [
+    {
+      "id": "traffic_collisions",
+      "filename": "Traffic_Collisions_Open_Data_-1227580869226816878.zip",
+      "provider": "Toronto Police Service Public Safety Data Portal",
+      "format": "Shapefile ZIP (Point)",
+      "source_crs": "EPSG:3857 (with WGS84 LONG_WGS84 / LAT_WGS84 attributes)",
+      "bytes": 35331886,
+      "sha256": "bbbbd32cb756a1625fe596acc14d696508374d5d3bfe14bc12e62be615f02b3b",
+      "source_url": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/ArcGIS/rest/services/Traffic_Collisions_Open_Data/FeatureServer/0",
+      "documentation_url": "https://www.arcgis.com/sharing/rest/content/items/c0b17f1888544078bf650f3b8b04d35d/data",
+      "notes": "Public coordinates are privacy-offset toward the nearest intersection; neighbourhood counts use published HOOD_158."
+    },
+    {
+      "id": "neighbourhoods",
+      "filename": "Neighbourhoods - 4326.zip",
+      "provider": "City of Toronto Open Data",
+      "format": "Shapefile ZIP (Polygon)",
+      "source_crs": "EPSG:4326",
+      "bytes": 848076,
+      "sha256": "c4656f061de37dff9071b3770876330ba46f589ffeeb5a8bc8831f6fa8f1fd0c",
+      "source_url": "https://open.toronto.ca/dataset/neighbourhoods/",
+      "notes": "158-neighbourhood administrative reporting geography."
+    },
+    {
+      "id": "centreline",
+      "filename": "Centreline - Version 2 - 4326.zip",
+      "provider": "City of Toronto Open Data",
+      "format": "Shapefile ZIP (Line)",
+      "source_crs": "EPSG:4326",
+      "bytes": 117683448,
+      "sha256": "c62075db29ae19845f0f43f9ffbbf3cc477f7edaca335b5208934840e33af563",
+      "source_url": "https://open.toronto.ca/dataset/toronto-centreline-tcl/",
+      "notes": "64,382 linear features spanning vehicular roads, ramps, laneways, trails, railways, and waterways."
+    },
+    {
+      "id": "traffic_signals",
+      "filename": "Traffic Signal - 4326.zip",
+      "provider": "City of Toronto Open Data",
+      "format": "Shapefile ZIP (Point)",
+      "source_crs": "EPSG:4326",
+      "bytes": 5351918,
+      "sha256": "e1fc3ff2c01f15f7bbca01a55932d7caf64a72f8d4f7f3bfbe65ce75c66fecaa",
+      "source_url": "https://open.toronto.ca/dataset/traffic-signals-tabular/",
+      "notes": "2,563 signal inventory points; MIDBLOCK_ROUTE describes signal site placement, not crash location."
+    },
+    {
+      "id": "pedestrian_network",
+      "filename": "Pedestrian Network Data - 4326.csv",
+      "provider": "City of Toronto Open Data",
+      "format": "CSV with embedded EPSG:4326 MultiLineString GeoJSON",
+      "source_crs": "EPSG:4326",
+      "bytes": 17538661,
+      "sha256": "29ed08a67f9d4bbaa0f09bf9a9572ae627679ef05d0b23057e0bf9fe36cfa033",
+      "source_url": "https://open.toronto.ca/dataset/pedestrian-network/",
+      "notes": "87,105 sidewalk, crossing, and pedestrian corridor features."
+    },
+    {
+      "id": "neighbourhood_profiles",
+      "filename": "neighbourhood-profiles-2021-158-model(hd2021_census_profile).csv",
+      "provider": "City of Toronto / Statistics Canada (2021 Census)",
+      "format": "Wide non-spatial CSV (WIN1252 encoding)",
+      "source_crs": "N/A (tabular)",
+      "bytes": 1374185,
+      "sha256": "3aff0de5d77a3abb05ac7f2578efdb287f6444ad46c8e73ad7cccb0bb4901a91",
+      "source_url": "https://open.toronto.ca/dataset/neighbourhood-profiles/",
+      "notes": "25% sample population/age profile block; median total household income references 2020."
+    },
+    {
+      "id": "traffic_volume",
+      "filename": "svc_raw_data_volume_2020_2024.csv",
+      "provider": "City of Toronto Open Data",
+      "format": "Non-spatial CSV (with site lat/lon coordinates)",
+      "source_crs": "EPSG:4326 (site coordinates)",
+      "bytes": 2520929,
+      "sha256": "79b2f144b9d4d1860efdbfe2e20d30f2a7a30a3afdad942c43d086e94a4ecca1",
+      "source_url": "https://open.toronto.ca/dataset/traffic-volumes-midblock-vehicle-speed-volume-and-classification-counts/",
+      "notes": "17,568 15-minute directional observations (Apr 2021 – Aug 2022) across 27 road segments; contextual sample only."
+    }
+  ]
+}

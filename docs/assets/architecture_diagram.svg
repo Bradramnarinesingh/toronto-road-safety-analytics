@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="520" fill="#0b1120" rx="12"/>
+  <text x="32" y="40" fill="#f8fafc" font-size="21" font-weight="700">Toronto Road Safety Analytics — Spatial Data Engineering Architecture</text>
+  <text x="32" y="63" fill="#94a3b8" font-size="13">Reproducible PostgreSQL 16 + PostGIS 3.4 pipeline with Python ETL orchestration, automated QA assertions, and web-ready exports</text>
+
+  <!-- Stage 1: Open Data Sources -->
+  <rect x="28" y="92" width="205" height="310" rx="10" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+  <rect x="28" y="92" width="205" height="34" rx="10" fill="#1e3a5f"/>
+  <text x="42" y="114" fill="#e0f2fe" font-size="13" font-weight="700">1. Open Data Sources</text>
+  <g font-size="11.5" fill="#cbd5e1">
+    <text x="42" y="150" font-weight="600" fill="#93c5fd">4 Vector Shapefiles</text>
+    <text x="42" y="169">• TPS Collisions (841k rows)</text>
+    <text x="42" y="187">• Neighbourhoods (158)</text>
+    <text x="42" y="205">• Centreline v2 (64,382)</text>
+    <text x="42" y="223">• Traffic Signals (2,563)</text>
+
+    <text x="42" y="254" font-weight="600" fill="#93c5fd">3 CSV Sources</text>
+    <text x="42" y="273">• Pedestrian Net (87,105)</text>
+    <text x="42" y="291">• 2021 Census (158 cols)</text>
+    <text x="42" y="309">• Traffic Volume (17,568)</text>
+
+    <rect x="40" y="330" width="180" height="54" rx="6" fill="#0f172a" stroke="#1e293b"/>
+    <text x="50" y="350" fill="#38bdf8" font-size="11" font-weight="600">SHA-256 Manifest Gate</text>
+    <text x="50" y="368" fill="#94a3b8" font-size="10.5">data/manifest.json verifies</text>
+    <text x="50" y="381" fill="#94a3b8" font-size="10.5">exact byte &amp; hash integrity</text>
+  </g>
+
+  <line x1="233" y1="245" x2="268" y2="245" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Ingestion & Staging -->
+  <rect x="274" y="92" width="200" height="310" rx="10" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+  <rect x="274" y="92" width="200" height="34" rx="10" fill="#1e3a5f"/>
+  <text x="288" y="114" fill="#e0f2fe" font-size="13" font-weight="700">2. Python + GDAL ETL</text>
+  <g font-size="11.5" fill="#cbd5e1">
+    <text x="288" y="150" font-weight="600" fill="#a7f3d0">Cross-Platform Loader</text>
+    <text x="288" y="169">• ogr2ogr PG_USE_COPY</text>
+    <text x="288" y="187">• psycopg COPY FROM STDIN</text>
+    <text x="288" y="205">• WIN1252 → UTF-8 decode</text>
+    <text x="288" y="223">• Filter 2022–2025 ped.</text>
+
+    <rect x="286" y="246" width="176" height="64" rx="6" fill="#0f172a" stroke="#1e293b"/>
+    <text x="296" y="266" fill="#34d399" font-size="11.5" font-weight="600">raw.* Schema</text>
+    <text x="296" y="284" fill="#94a3b8" font-size="10.5">Unmodified staging tables</text>
+    <text x="296" y="299" fill="#94a3b8" font-size="10.5">Isolated from analytics</text>
+
+    <rect x="286" y="324" width="176" height="60" rx="6" fill="#0f172a" stroke="#1e293b"/>
+    <text x="296" y="344" fill="#fbbf24" font-size="11" font-weight="600">Docker + CI Runtime</text>
+    <text x="296" y="362" fill="#94a3b8" font-size="10.5">postgis/postgis:16-3.4</text>
+    <text x="296" y="376" fill="#94a3b8" font-size="10.5">Python 3.12 + GDAL</text>
+  </g>
+
+  <line x1="474" y1="245" x2="509" y2="245" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: PostGIS Core Schema -->
+  <rect x="515" y="92" width="235" height="310" rx="10" fill="#111827" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="515" y="92" width="235" height="34" rx="10" fill="#1d4ed8"/>
+  <text x="529" y="114" fill="#ffffff" font-size="13" font-weight="700">3. PostGIS core.* Schema</text>
+  <g font-size="11.5" fill="#cbd5e1">
+    <text x="529" y="148" font-weight="600" fill="#93c5fd">8 Normalized Tables (EPSG:26917)</text>
+    <text x="529" y="167">• neighbourhoods (158) + GiST first</text>
+    <text x="529" y="185">• neighbourhood_profiles (158)</text>
+    <text x="529" y="203">• road_feature_classes (26 lookup)</text>
+    <text x="529" y="221">• centreline (64,382 MultiLine)</text>
+    <text x="529" y="239">• traffic_collisions (6,020 + flags)</text>
+    <text x="529" y="257">• traffic_signals (2,563 Point)</text>
+    <text x="529" y="275">• pedestrian_network (87,105)</text>
+    <text x="529" y="293">• traffic_volume (17,568 TS+Geom)</text>
+
+    <rect x="527" y="310" width="211" height="76" rx="6" fill="#0f172a" stroke="#1e40af"/>
+    <text x="537" y="330" fill="#60a5fa" font-size="11" font-weight="600">Integrity &amp; Indexing</text>
+    <text x="537" y="348" fill="#94a3b8" font-size="10.5">8 PKs • 6 FKs • CHECK constraints</text>
+    <text x="537" y="363" fill="#94a3b8" font-size="10.5">6 GiST spatial + 7 B-tree indexes</text>
+    <text x="537" y="378" fill="#94a3b8" font-size="10.5">ST_IsValid / ST_MakeValid guard</text>
+  </g>
+
+  <line x1="750" y1="245" x2="785" y2="245" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Analytics, QA & Benchmarks -->
+  <rect x="791" y="92" width="165" height="310" rx="10" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+  <rect x="791" y="92" width="165" height="34" rx="10" fill="#1e3a5f"/>
+  <text x="803" y="114" fill="#e0f2fe" font-size="13" font-weight="700">4. Analytics &amp; QA</text>
+  <g font-size="11" fill="#cbd5e1">
+    <text x="803" y="148" font-weight="600" fill="#93c5fd">analytics.* Views</text>
+    <text x="803" y="166">• Annual &amp; seasonal</text>
+    <text x="803" y="183">• ST_Intersection clips</text>
+    <text x="803" y="200">• ST_Within signals</text>
+    <text x="803" y="217">• Multi-denom ranks</text>
+    <text x="803" y="234">• Top 10 vs 148 (Q5)</text>
+
+    <rect x="801" y="250" width="145" height="62" rx="6" fill="#0f172a" stroke="#15803d"/>
+    <text x="811" y="269" fill="#4ade80" font-size="11" font-weight="600">qa.* Assertions</text>
+    <text x="811" y="286" fill="#94a3b8" font-size="10">13 automated checks</text>
+    <text x="811" y="300" fill="#94a3b8" font-size="10">Fails CI on drift</text>
+
+    <rect x="801" y="324" width="145" height="60" rx="6" fill="#0f172a" stroke="#b45309"/>
+    <text x="811" y="343" fill="#fbbf24" font-size="11" font-weight="600">EXPLAIN ANALYZE</text>
+    <text x="811" y="360" fill="#94a3b8" font-size="10">GiST vs seq-scan</text>
+    <text x="811" y="374" fill="#94a3b8" font-size="10">buffer benchmarks</text>
+  </g>
+
+  <line x1="956" y1="245" x2="991" y2="245" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5: Outputs & Consumers -->
+  <rect x="997" y="92" width="138" height="310" rx="10" fill="#111827" stroke="#334155" stroke-width="1.3"/>
+  <rect x="997" y="92" width="138" height="34" rx="10" fill="#0f766e"/>
+  <text x="1009" y="114" fill="#f0fdfa" font-size="13" font-weight="700">5. Deliverables</text>
+  <g font-size="11" fill="#cbd5e1">
+    <text x="1009" y="148" font-weight="600" fill="#5eead4">Processed Data</text>
+    <text x="1009" y="166">• 6 clean CSVs</text>
+    <text x="1009" y="183">• 5 typed JSONs</text>
+    <text x="1009" y="200">• 206 KB GeoJSON</text>
+    <text x="1009" y="216" fill="#94a3b8" font-size="10">(-85.7% size)</text>
+
+    <text x="1009" y="252" font-weight="600" fill="#5eead4">Consumers</text>
+    <text x="1009" y="270">• Next.js 16 Map</text>
+    <text x="1009" y="287">• Trend Charts</text>
+    <text x="1009" y="304">• QGIS Desktop</text>
+    <text x="1009" y="321">• GitHub CI</text>
+  </g>
+
+  <!-- Bottom engineering callout bar -->
+  <rect x="28" y="424" width="1107" height="72" rx="8" fill="#111827" stroke="#1e293b"/>
+  <text x="44" y="448" fill="#f8fafc" font-size="12.5" font-weight="600">Key Engineering Improvements Over Academic Baseline</text>
+  <text x="44" y="468" fill="#94a3b8" font-size="11.5">• Modular 7-stage SQL + Python ETL (eliminating OS-locked psql shell commands)  • Typed TIMESTAMP &amp; BOOLEAN flags + generated severity columns (eliminating raw.* leakage in Q2/Q5)</text>
+  <text x="44" y="485" fill="#94a3b8" font-size="11.5">• Pre-ETL GiST index ordering fix + 7 new B-tree FK/filter indexes  • Automated 13-check QA &amp; secret-scan suite  • 85.7% GeoJSON compression for sub-second Next.js rendering</text>
+</svg>

@@ -1,0 +1,320 @@
+{
+  "annual": [
+    {
+      "collision_year": 2022,
+      "all_pedestrian_events": 1271,
+      "injury_or_fatal_events": 942,
+      "injury_events": 922,
+      "fatal_events": 21,
+      "unassigned_events": 69,
+      "pct_fatal_of_all": 1.65,
+      "pct_fatal_of_injury_or_fatal": 2.23
+    },
+    {
+      "collision_year": 2023,
+      "all_pedestrian_events": 1522,
+      "injury_or_fatal_events": 1153,
+      "injury_events": 1124,
+      "fatal_events": 29,
+      "unassigned_events": 58,
+      "pct_fatal_of_all": 1.91,
+      "pct_fatal_of_injury_or_fatal": 2.52
+    },
+    {
+      "collision_year": 2024,
+      "all_pedestrian_events": 1632,
+      "injury_or_fatal_events": 1196,
+      "injury_events": 1173,
+      "fatal_events": 23,
+      "unassigned_events": 60,
+      "pct_fatal_of_all": 1.41,
+      "pct_fatal_of_injury_or_fatal": 1.92
+    },
+    {
+      "collision_year": 2025,
+      "all_pedestrian_events": 1595,
+      "injury_or_fatal_events": 1125,
+      "injury_events": 1104,
+      "fatal_events": 21,
+      "unassigned_events": 55,
+      "pct_fatal_of_all": 1.32,
+      "pct_fatal_of_injury_or_fatal": 1.87
+    }
+  ],
+  "monthly": [
+    {
+      "month": 1,
+      "month_label": "Jan",
+      "injury_or_fatal_events": 376,
+      "injury_events": 366,
+      "fatal_events": 10
+    },
+    {
+      "month": 2,
+      "month_label": "Feb",
+      "injury_or_fatal_events": 327,
+      "injury_events": 322,
+      "fatal_events": 6
+    },
+    {
+      "month": 3,
+      "month_label": "Mar",
+      "injury_or_fatal_events": 325,
+      "injury_events": 319,
+      "fatal_events": 6
+    },
+    {
+      "month": 4,
+      "month_label": "Apr",
+      "injury_or_fatal_events": 323,
+      "injury_events": 314,
+      "fatal_events": 9
+    },
+    {
+      "month": 5,
+      "month_label": "May",
+      "injury_or_fatal_events": 291,
+      "injury_events": 286,
+      "fatal_events": 5
+    },
+    {
+      "month": 6,
+      "month_label": "Jun",
+      "injury_or_fatal_events": 300,
+      "injury_events": 293,
+      "fatal_events": 7
+    },
+    {
+      "month": 7,
+      "month_label": "Jul",
+      "injury_or_fatal_events": 299,
+      "injury_events": 290,
+      "fatal_events": 9
+    },
+    {
+      "month": 8,
+      "month_label": "Aug",
+      "injury_or_fatal_events": 313,
+      "injury_events": 308,
+      "fatal_events": 5
+    },
+    {
+      "month": 9,
+      "month_label": "Sep",
+      "injury_or_fatal_events": 355,
+      "injury_events": 346,
+      "fatal_events": 9
+    },
+    {
+      "month": 10,
+      "month_label": "Oct",
+      "injury_or_fatal_events": 471,
+      "injury_events": 462,
+      "fatal_events": 9
+    },
+    {
+      "month": 11,
+      "month_label": "Nov",
+      "injury_or_fatal_events": 486,
+      "injury_events": 476,
+      "fatal_events": 10
+    },
+    {
+      "month": 12,
+      "month_label": "Dec",
+      "injury_or_fatal_events": 550,
+      "injury_events": 541,
+      "fatal_events": 9
+    }
+  ],
+  "day_of_week": [
+    {
+      "day_of_week": "Monday",
+      "injury_or_fatal_events": 606,
+      "injury_events": 594,
+      "fatal_events": 12
+    },
+    {
+      "day_of_week": "Tuesday",
+      "injury_or_fatal_events": 742,
+      "injury_events": 726,
+      "fatal_events": 16
+    },
+    {
+      "day_of_week": "Wednesday",
+      "injury_or_fatal_events": 742,
+      "injury_events": 729,
+      "fatal_events": 13
+    },
+    {
+      "day_of_week": "Thursday",
+      "injury_or_fatal_events": 749,
+      "injury_events": 730,
+      "fatal_events": 19
+    },
+    {
+      "day_of_week": "Friday",
+      "injury_or_fatal_events": 667,
+      "injury_events": 650,
+      "fatal_events": 18
+    },
+    {
+      "day_of_week": "Saturday",
+      "injury_or_fatal_events": 501,
+      "injury_events": 491,
+      "fatal_events": 10
+    },
+    {
+      "day_of_week": "Sunday",
+      "injury_or_fatal_events": 409,
+      "injury_events": 403,
+      "fatal_events": 6
+    }
+  ],
+  "hourly": [
+    {
+      "hour": 0,
+      "injury_or_fatal_events": 63,
+      "injury_events": 54,
+      "fatal_events": 9
+    },
+    {
+      "hour": 1,
+      "injury_or_fatal_events": 31,
+      "injury_events": 30,
+      "fatal_events": 1
+    },
+    {
+      "hour": 2,
+      "injury_or_fatal_events": 17,
+      "injury_events": 17,
+      "fatal_events": 0
+    },
+    {
+      "hour": 3,
+      "injury_or_fatal_events": 22,
+      "injury_events": 20,
+      "fatal_events": 2
+    },
+    {
+      "hour": 4,
+      "injury_or_fatal_events": 14,
+      "injury_events": 11,
+      "fatal_events": 3
+    },
+    {
+      "hour": 5,
+      "injury_or_fatal_events": 48,
+      "injury_events": 47,
+      "fatal_events": 1
+    },
+    {
+      "hour": 6,
+      "injury_or_fatal_events": 125,
+      "injury_events": 119,
+      "fatal_events": 6
+    },
+    {
+      "hour": 7,
+      "injury_or_fatal_events": 148,
+      "injury_events": 146,
+      "fatal_events": 2
+    },
+    {
+      "hour": 8,
+      "injury_or_fatal_events": 218,
+      "injury_events": 213,
+      "fatal_events": 5
+    },
+    {
+      "hour": 9,
+      "injury_or_fatal_events": 199,
+      "injury_events": 194,
+      "fatal_events": 5
+    },
+    {
+      "hour": 10,
+      "injury_or_fatal_events": 182,
+      "injury_events": 176,
+      "fatal_events": 6
+    },
+    {
+      "hour": 11,
+      "injury_or_fatal_events": 208,
+      "injury_events": 206,
+      "fatal_events": 3
+    },
+    {
+      "hour": 12,
+      "injury_or_fatal_events": 263,
+      "injury_events": 260,
+      "fatal_events": 3
+    },
+    {
+      "hour": 13,
+      "injury_or_fatal_events": 221,
+      "injury_events": 217,
+      "fatal_events": 4
+    },
+    {
+      "hour": 14,
+      "injury_or_fatal_events": 262,
+      "injury_events": 260,
+      "fatal_events": 2
+    },
+    {
+      "hour": 15,
+      "injury_or_fatal_events": 301,
+      "injury_events": 291,
+      "fatal_events": 10
+    },
+    {
+      "hour": 16,
+      "injury_or_fatal_events": 291,
+      "injury_events": 289,
+      "fatal_events": 2
+    },
+    {
+      "hour": 17,
+      "injury_or_fatal_events": 356,
+      "injury_events": 350,
+      "fatal_events": 6
+    },
+    {
+      "hour": 18,
+      "injury_or_fatal_events": 382,
+      "injury_events": 378,
+      "fatal_events": 4
+    },
+    {
+      "hour": 19,
+      "injury_or_fatal_events": 305,
+      "injury_events": 302,
+      "fatal_events": 3
+    },
+    {
+      "hour": 20,
+      "injury_or_fatal_events": 226,
+      "injury_events": 221,
+      "fatal_events": 5
+    },
+    {
+      "hour": 21,
+      "injury_or_fatal_events": 231,
+      "injury_events": 227,
+      "fatal_events": 4
+    },
+    {
+      "hour": 22,
+      "injury_or_fatal_events": 180,
+      "injury_events": 176,
+      "fatal_events": 4
+    },
+    {
+      "hour": 23,
+      "injury_or_fatal_events": 123,
+      "injury_events": 119,
+      "fatal_events": 4
+    }
+  ]
+}

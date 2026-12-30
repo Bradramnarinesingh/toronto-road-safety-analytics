@@ -1,0 +1,52 @@
+{
+  "project": "Toronto Road Safety Analytics",
+  "study_period": {
+    "start": "2022-01-01",
+    "end": "2025-12-31"
+  },
+  "analysis_crs": "EPSG:26917",
+  "web_export_crs": "EPSG:4326",
+  "kpis": {
+    "all_pedestrian_events": 6020,
+    "injury_or_fatal_events": 4416,
+    "injury_events": 4323,
+    "fatal_events": 94,
+    "both_injury_and_fatal_events": 1,
+    "fatal_share_of_all_pct": 1.56,
+    "fatal_share_of_injury_or_fatal_pct": 2.13,
+    "neighbourhoods_analyzed": 158,
+    "linked_injury_or_fatal_events": 4174,
+    "linked_injury_events": 4086,
+    "linked_fatal_events": 89,
+    "unassigned_nsa_events": 242,
+    "unassigned_injury_events": 237,
+    "unassigned_fatal_events": 5,
+    "yoy_injury_change_2022_to_2025_pct": 19.74
+  },
+  "headline_findings": {
+    "highest_raw_injury_neighbourhood": {
+      "neighbourhood_id": "119",
+      "neighbourhood_name": "Wexford/Maryvale",
+      "injury_events": 92,
+      "fatal_events": 3
+    },
+    "highest_normalized_neighbourhood": {
+      "neighbourhood_id": "170",
+      "neighbourhood_name": "Yonge-Bay Corridor",
+      "raw_injury_rank": 6,
+      "rank_per_road_km": 1,
+      "injury_events_per_road_km": 3.827,
+      "rank_per_ped_network_km": 1,
+      "injury_events_per_ped_network_km": 2.265,
+      "rank_per_1000_residents": 1,
+      "injury_events_per_1000_residents": 5.299
+    },
+    "top_10_share_of_linked_injuries_pct": 16.62
+  },
+  "caveats": [
+    "Event-level counts measure police-reported collisions involving pedestrians; flags do not identify which road user was injured or killed.",
+    "TPS privacy-offsets public coordinates to nearby intersections; neighbourhood totals use published HOOD_158 codes.",
+    "No event-level intersection vs midblock classification exists in the public TPS collision dataset.",
+    "Normalized ratios express spatial concentration per road km, pedestrian-network km, or resident population rather than measured pedestrian trip exposure."
+  ]
+}
